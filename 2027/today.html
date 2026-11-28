@@ -9,7 +9,7 @@
 <p><a id="open" href="./index.html?date=today">Open Today’s Panchanga</a></p>
 <noscript><p>Please enable JavaScript to choose your city and its local date.</p></noscript>
 <script>
-const target=new URL('./index.html',location.href);target.searchParams.set('date','today');target.searchParams.set('today_version','2027-1');
+const target=new URL('./index.html',location.href);target.searchParams.set('date','today');target.searchParams.set('today_version','2027-standard-lahiri-2');
 const city=new URLSearchParams(location.search).get('city');if(city)target.searchParams.set('city',city);
 document.querySelector('#open').href=target.href;location.replace(target.href);
 </script></html>

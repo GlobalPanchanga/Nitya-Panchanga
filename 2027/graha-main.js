@@ -6,7 +6,7 @@ const stars=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punar
 const names=['Lagna','Surya','Chandra','Mangala','Budha','Guru','Shukra','Shani','Rahu','Ketu'];
 const short=['La','Su','Ch','Ma','Bu','Gu','Shu','Sha','Ra','Ke'];
 const slots=[[11,1,1],[0,1,2],[1,1,3],[2,1,4],[3,2,4],[4,3,4],[5,4,4],[6,4,3],[7,4,2],[8,4,1],[9,3,1],[10,2,1]];
-const version='GRAHA_2027_V1_CALENDAR_NIRAYANA_MEAN_NODES';
+const version='GRAHA_2027_V2_STANDARD_LAHIRI_MEAN_NODES';
 let manifestPromise=null;const cache=new Map();
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 function decode(values){
