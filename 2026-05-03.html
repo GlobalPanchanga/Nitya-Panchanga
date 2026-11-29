@@ -1,16 +1,10 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panchanga 2026-05-03</title>
-<p><a href="2026/index.html?date=2026-05-03">Open Panchanga for 2026-05-03</a></p>
+<html lang="en"><meta charset="utf-8"><title>Nitya Panchanga 2026</title>
+<p><a id="open" href="https://globalpanchanga.github.io/Nitya-Panchanga-Data-2026/2026-05-03.html">Open the 2026 calendar</a></p>
 <script>
-const target = new URL("2026/index.html", location.href);
-const params = new URLSearchParams(location.search);
-target.searchParams.set('date', "2026-05-03");
-const city = params.get('city');
-if (city) target.searchParams.set('city', city);
+const target = new URL("https://globalpanchanga.github.io/Nitya-Panchanga-Data-2026/2026-05-03.html");
+target.search = location.search;
 target.hash = location.hash;
+document.getElementById('open').href = target.href;
 location.replace(target.href);
-</script>
-</html>
+</script></html>
