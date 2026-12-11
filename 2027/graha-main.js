@@ -21,7 +21,8 @@ window.loadGrahaAtSunrise=async(place,day)=>{
  if(!data){const r=await fetch('graha2027/'+filename);if(!r.ok)throw Error('Could not load graha positions');data=await r.json();if(data.place_id!==place.place_id||data.version!==version||data.timezone!==place.timezone)throw Error('Graha city mismatch');if(cache.size>=5)cache.delete(cache.keys().next().value);cache.set(place.place_id,data)}
  const values=data.days[day];const rows=decode(values);const instant=new Date(values[0]*1000);if(!Number.isFinite(instant.getTime()))throw Error('Invalid sunrise instant');
  const localDate=new Intl.DateTimeFormat('en-CA',{timeZone:data.timezone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(instant);const parts=Object.fromEntries(localDate.map(p=>[p.type,p.value]));if(`${parts.year}-${parts.month}-${parts.day}`!==day)throw Error('Graha sunrise date mismatch');
- return {rows,day,time:new Intl.DateTimeFormat('en-US',{timeZone:data.timezone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(instant)};
+ const nextDay=new Date(Date.parse(day)+86400000).toISOString().slice(0,10);
+ return {rows,day,sunrise:values[0],nextSunrise:data.days[nextDay]?.[0],solarMonth:rashis[rows[1].sign],time:new Intl.DateTimeFormat('en-US',{timeZone:data.timezone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(instant)};
 };
 window.renderGrahaAtSunrise=data=>{
  const section=node('section',undefined,'graha-events');section.append(node('h2','Graha positions at sunrise'));
