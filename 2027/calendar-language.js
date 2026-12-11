@@ -38,6 +38,9 @@
   add('Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
       'ಜನವರಿ|ಫೆಬ್ರವರಿ|ಮಾರ್ಚ್|ಏಪ್ರಿಲ್|ಮೇ|ಜೂನ್|ಜುಲೈ|ಆಗಸ್ಟ್|ಸೆಪ್ಟೆಂಬರ್|ಅಕ್ಟೋಬರ್|ನವೆಂಬರ್|ಡಿಸೆಂಬರ್');
 
+  add('Select date|Language|Acknowledgements|Choose your city. This browser will remember it for your next visit.',
+      'ದಿನಾಂಕ ಆಯ್ಕೆಮಾಡಿ|ಭಾಷೆ|ಕೃತಜ್ಞತೆಗಳು|ನಿಮ್ಮ ನಗರವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಮುಂದಿನ ಭೇಟಿಗಾಗಿ ಈ ಬ್ರೌಸರ್ ಅದನ್ನು ನೆನಪಿಡುತ್ತದೆ.');
+
   const tokens = [...words.keys()].sort((a, b) => b.length - a.length)
     .map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const phrases = new RegExp('\\b(?:' + tokens.join('|') + ')(?![A-Za-z])', 'g');

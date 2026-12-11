@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panchanga 2027</title>
+<title>Global Panchanga 2027</title>
 <link rel="stylesheet" href="graha-main.css?v=2027-1">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#20372f;font:17px/1.55 system-ui,sans-serif}main{max-width:850px;margin:45px auto;padding:0 24px}header{border-bottom:1px solid #d7ddd4;padding-bottom:24px}.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#63776b}h1{font:normal 42px/1.15 Georgia,serif;margin:12px 0}.muted{color:#65776d;font-size:15px}section{margin-top:24px;padding:24px;background:white;border:1px solid #dce2d8;border-radius:14px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #b7c8bd;border-radius:8px;padding:9px 14px;background:white;color:#20372f}button:hover{background:#edf3ed}input,select{width:100%;padding:12px;border:1px solid #abbeb0;border-radius:8px;margin:8px 0}#results{list-style:none;padding:0;max-height:320px;overflow:auto}#results button{width:100%;text-align:left;margin-bottom:6px}#results small{display:block;color:#65776d}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row h2{flex:1;margin:0;font-size:24px}dl{display:grid;grid-template-columns:150px 1fr;gap:12px}dt{color:#65776d}dd{margin:0}a{color:#246451}[hidden]{display:none!important}#notice{font-size:14px}footer{margin-top:24px;font-size:14px;color:#65776d}
@@ -8,10 +8,53 @@
 .sankramana-events{padding:20px;margin-top:24px;border-color:#b7c8bd;background:#f8fbf7}.sankramana-events h2{font:normal 27px Georgia,serif;margin:0 0 16px}.sankramana-event+.sankramana-event{border-top:1px solid #dce2d8;padding-top:16px;margin-top:16px}.sankramana-event h3{font-size:21px;margin:0 0 10px}
 .festival-events h2,.panchanga-heading{font:normal 27px Georgia,serif;margin:0 0 16px}.panchanga-box dl{margin-bottom:0}.festival-event h3{font-size:21px;margin:0}.festival-event+.festival-event{border-top:1px solid #dce2d8;padding-top:16px;margin-top:16px}
 .aradhane-events h2{font:normal 27px Georgia,serif;margin:0 0 12px}.aradhane-events ul{margin:0;padding-left:1.2em}.aradhane-events li+li{margin-top:6px}
+
+.calendar-brand{text-align:center}
+.calendar-logo{display:block;width:112px;height:112px;margin:0 auto;border-radius:50%}
+.calendar-motto{margin:12px 0 0;color:#435c50;font:normal 18px/1.4 Georgia,serif}
+.calendar-brand h1{margin:8px 0 20px}
+.calendar-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.calendar-controls #today{white-space:nowrap}
+.calendar-date{display:flex;align-items:center;gap:8px;min-width:0}
+.calendar-date label{white-space:nowrap}
+.calendar-controls #day,.calendar-controls #calendar-language{width:auto;margin:0;padding:8px 10px;color:inherit;background:white}
+.calendar-controls #calendar-language{margin-inline-start:auto;font-size:14px;min-height:40px}
+.calendar-footer{padding:18px 0;border-top:1px solid #d7ddd4}
+.calendar-footer p{margin:0}
+.calendar-footer p+p{margin-top:8px}
+@media(max-width:540px){
+ .calendar-logo{width:92px;height:92px}
+ .calendar-motto{font-size:16px}
+ .calendar-brand h1{margin-bottom:16px}
+ .calendar-controls{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .calendar-controls #today{justify-self:start;font-size:14px}
+ .calendar-date{grid-row:2;grid-column:1/-1}
+ .calendar-controls #day{flex:1;min-width:0}
+}
 </style>
-<main><header><div class="eyebrow">Daily Panchanga · 2027</div><h1 id="page-title">Your daily Panchanga</h1><button id="today" type="button" aria-pressed="false">Today’s Panchanga</button><label for="day">Choose a date in 2027</label><input type="date" id="day" min="2027-01-01" max="2027-12-31"><label for="calendar-language">Language / ಭಾಷೆ</label><select id="calendar-language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select><p class="muted">Choose your city once. The next daily link remembers it in this browser.</p></header>
+<main>
+<header>
+  <div class="calendar-brand">
+    <img class="calendar-logo" src="global-panchanga-logo.png" width="112" height="112" alt="Global Panchanga logo">
+    <p class="calendar-motto">Hari Sarvotthama Vaayu Jeevotthama</p>
+    <h1 id="page-title">Global Panchanga 2027</h1>
+  </div>
+  <div class="calendar-controls">
+    <button id="today" type="button" aria-pressed="false">Today’s Panchanga</button>
+    <div class="calendar-date">
+      <label for="day">Select date</label>
+      <input type="date" id="day" min="2027-01-01" max="2027-12-31">
+    </div>
+    <select id="calendar-language" aria-label="Language / ಭಾಷೆ">
+      <option value="en">English</option>
+      <option value="kn">ಕನ್ನಡ</option>
+    </select>
+  </div>
+</header>
 <section id="current" hidden><div class="row"><h2 id="city"></h2><button id="change">Change city</button></div><p id="location" class="muted"></p><button id="share">Copy link for this city and date</button><div id="details" aria-live="polite"></div></section>
-<section id="chooser"><h2>Find your city</h2><label for="search">City or alternate name</label><input id="search" type="search" placeholder="Try Fremont, Bengaluru or Bangalore" autocomplete="off"><label for="country">Browse by country</label><select id="country"><option value="">All countries</option></select><p id="count" class="muted" aria-live="polite"></p><ul id="results"></ul></section><p id="notice" role="status"></p><footer>All 2,237 locations · Every day of 2027. Ekadashi fasting guidance and Parana times included. All times are local to your selected city.</footer></main>
+<section id="chooser"><h2>Find your city</h2><p id="city-hint" class="muted">Choose your city. This browser will remember it for your next visit.</p><label for="search">City or alternate name</label><input id="search" type="search" placeholder="Try Fremont, Bengaluru or Bangalore" autocomplete="off"><label for="country">Browse by country</label><select id="country"><option value="">All countries</option></select><p id="count" class="muted" aria-live="polite"></p><ul id="results"></ul></section><p id="notice" role="status"></p><footer class="calendar-footer">
+  <p><strong>Acknowledgements</strong> · <a href="https://www.sumadhwaseva.com/">Sumadhwa Seva</a> · <a href="https://madhwasakha.com/">Madhwa Sakha</a> · <a href="https://www.drikpanchang.com/">Drik Panchang</a></p>
+</footer></main>
 <script src="festival-display-main.js?v=main-only-yama-tarpana-1"></script>
 <script src="sankramana-main-lahiri.js"></script>
 <script src="graha-main.js?v=daily-timings-2027-lahiri-2"></script>
@@ -24,7 +67,7 @@ let places=[],selected=null,renderVersion=0;
 let todayMode=!params.has('date')||params.get('date')==='today';
 function localToday(timezone){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const d=Object.fromEntries(parts.map(p=>[p.type,p.value]));return `${d.year}-${d.month}-${d.day}`;}
 function todayZone(){return selected?.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone;}
-function modeHeading(){$('#page-title').textContent=calendarLanguage.translate(todayMode?'Today’s Panchanga':'Your daily Panchanga');$('#today').setAttribute('aria-pressed',String(todayMode));$('#share').textContent=calendarLanguage.translate(todayMode?'Copy today’s link for this city':'Copy link for this city and date');}
+function modeHeading(){$('#today').setAttribute('aria-pressed',String(todayMode));$('#share').textContent=calendarLanguage.translate(todayMode?'Copy today’s link for this city':'Copy link for this city and date');}
 function refreshToday(){if(todayMode&&selected&&day()!==localToday(selected.timezone))choose(selected,false);}
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function readSaved(){try{return localStorage.getItem(key)}catch{return null}}
@@ -130,6 +173,7 @@ function renderEkadashis(rows){
 
 async function choose(p,persist){
   selected=p;
+  $('#city-hint').hidden=true;
   if(todayMode){$('#day').value=localToday(p.timezone);$('#notice').textContent='';}
   if(persist)save(p.place_id);modeHeading();
   $('#city').textContent=p.city;
