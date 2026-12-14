@@ -31,6 +31,16 @@
  .calendar-date{grid-row:2;grid-column:1/-1}
  .calendar-controls #day{flex:1;min-width:0}
 }
+@font-face{
+ font-family:"Noto Serif Kannada";
+ src:url("noto-serif-kannada.ttf") format("truetype");
+ font-weight:100 900;
+ font-display:swap;
+}
+html[lang="kn"] body,html[lang="kn"] :is(h1,h2,h3,.calendar-motto,.panchanga-heading,.graha-events h2,.graha-events h3){
+ font-family:"Noto Serif Kannada","Tunga",serif
+}
+html[lang="kn"] body{line-height:1.7}
 </style>
 <main>
 <header>
@@ -58,8 +68,9 @@
 <script src="festival-display-main.js?v=main-only-yama-tarpana-1"></script>
 <script src="sankramana-main-lahiri.js"></script>
 <script src="graha-main.js?v=daily-timings-2027-lahiri-2"></script>
-<script src="calendar-language.js"></script>
-<script src="daily-timings.js"></script>
+<script src="kannada-aradhane.js?v=1"></script>
+<script src="calendar-language.js?v=kn-2"></script>
+<script src="daily-timings.js?v=kn-2"></script>
 <script src="aradhane-main.js?v=2027-1"></script>
 <script>
 const $=s=>document.querySelector(s), key='panchanga.expansion2027.city', params=new URLSearchParams(location.search);
@@ -194,7 +205,7 @@ async function choose(p,persist){
     const dl=document.createElement('dl');
     for(const field of ['Samvatsara','Ayana','Arka (Saura Maasa)','Ritu','Amanta Maasa','Paksha','Tithi','Vaara','Nakshatra','Yoga','Karana','Sooryodaya']){
       const dt=document.createElement('dt'),dd=document.createElement('dd');
-      dt.textContent=field;dd.textContent=(field==='Arka (Saura Maasa)'?grahas?.solarMonth:row[field])||'—';dl.append(dt,dd);
+      dt.textContent=field;dd.dataset.calendarField=field;dd.textContent=(field==='Arka (Saura Maasa)'?grahas?.solarMonth:row[field])||'—';dl.append(dt,dd);
     }
     const dateLabel=document.createElement('p');dateLabel.textContent='Date: '+row.Date;
     const aradhaneSection=aradhanes?.length?renderAradhanes(aradhanes):null;
