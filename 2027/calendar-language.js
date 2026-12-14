@@ -68,6 +68,16 @@
   add('Observe Upavaasa today. Perform Nishita Puja tonight and break the fast after the regular morning Puja.|Parana after|Hari Vasara',
       'ಇಂದು ಉಪವಾಸ ಮಾಡಿ. ರಾತ್ರಿ ನಿಶೀಥ ಪೂಜೆ ಮಾಡಿ. ನಾಳೆ ಬೆಳಗಿನ ನಿತ್ಯಪೂಜೆಯ ನಂತರ ಪಾರಣೆ ಮಾಡಿ.|ಪಾರಣೆಯ ಆರಂಭ|ಹರಿವಾಸರ');
   add('Global Panchanga', 'ಗ್ಲೋಬಲ್ ಪಂಚಾಂಗ');
+  add('Sutaka begins|Sutaka ends|Grahana begins|Grahana ends|Grahana and Sutaka end',
+      'ಸೂತಕ ಆರಂಭ|ಸೂತಕ ಅಂತ್ಯ|ಗ್ರಹಣ ಆರಂಭ|ಗ್ರಹಣ ಅಂತ್ಯ|ಗ್ರಹಣ ಮತ್ತು ಸೂತಕದ ಅಂತ್ಯ');
+  add('Not visible in your city. Sutaka is not applicable.|Penumbral lunar eclipse. Sutaka is not applicable.',
+      'ಈ ಗ್ರಹಣ ನಿಮ್ಮ ನಗರದಲ್ಲಿ ಗೋಚರಿಸುವುದಿಲ್ಲ. ಸೂತಕ ಅನ್ವಯಿಸುವುದಿಲ್ಲ.|ಇದು ಉಪಛಾಯಾ ಚಂದ್ರಗ್ರಹಣ. ಸೂತಕ ಅನ್ವಯಿಸುವುದಿಲ್ಲ.');
+  add('The usual Upakarma date is affected by a locally visible Chandra Grahana. Observe Yajur Upakarma today. You may also observe it on Bhadrapada Purnima.',
+      'ನಿಮ್ಮ ನಗರದಲ್ಲಿ ಗೋಚರಿಸುವ ಚಂದ್ರಗ್ರಹಣದ ಕಾರಣದಿಂದ ಉಪಾಕರ್ಮದ ದಿನಾಂಕ ಬದಲಾಗಿದೆ. ಇಂದು ಯಜುರ್ವೇದ ಉಪಾಕರ್ಮ ಮಾಡಿ. ಭಾದ್ರಪದ ಪೌರ್ಣಿಮೆಯಂದೂ ಮಾಡಬಹುದು.');
+  add('The usual Upakarma date is affected by Sankramana. Observe Yajur Upakarma today. You may also observe it on Bhadrapada Purnima.|The usual Upakarma date is affected by Sankramana. Observe Rig Upakarma today.',
+      'ಸಂಕ್ರಮಣದ ಕಾರಣದಿಂದ ಉಪಾಕರ್ಮದ ದಿನಾಂಕ ಬದಲಾಗಿದೆ. ಇಂದು ಯಜುರ್ವೇದ ಉಪಾಕರ್ಮ ಮಾಡಿ. ಭಾದ್ರಪದ ಪೌರ್ಣಿಮೆಯಂದೂ ಮಾಡಬಹುದು.|ಸಂಕ್ರಮಣದ ಕಾರಣದಿಂದ ಉಪಾಕರ್ಮದ ದಿನಾಂಕ ಬದಲಾಗಿದೆ. ಇಂದು ಋಗ್ವೇದ ಉಪಾಕರ್ಮ ಮಾಡಿ.');
+  add('If you already observed Yajur Upakarma on Shravana Shukla Panchami, you need not repeat it today.',
+      'ಶ್ರಾವಣ ಶುಕ್ಲ ಪಂಚಮಿಯಂದು ಯಜುರ್ವೇದ ಉಪಾಕರ್ಮ ಮಾಡಿದ್ದರೆ, ಇಂದು ಮತ್ತೆ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ.');
 
   const months = new Map([
     ['Jyeshtha', 'ಜ್ಯೇಷ್ಠ'], ['Shravana', 'ಶ್ರಾವಣ'], ['Magha', 'ಮಾಘ'],
@@ -86,9 +96,11 @@
   }
   function timePhrases(text) {
     text = text.replace(/\bupto Full Night\b/gi, 'ರಾತ್ರಿಯಿಡೀ');
-    text = text.replace(new RegExp(clock + String.raw`\s+(?:to|–)\s+` + clock, 'g'),
-      (_, a, ap, am, ad, b, bp, bm, bd) =>
-        `${clockText(a, ap, am, ad)}ರಿಂದ ${clockText(b, bp, bm, bd)}ರವರೆಗೆ`);
+    text = text.replace(new RegExp(clock + String.raw`\s+(?:to|–)\s+(?:(\d{1,2})-([A-Z][a-z]{2})-(\d{2,4}),\s+)?` + clock, 'g'),
+      (_, a, ap, am, ad, day, month, year, b, bp, bm, bd) => {
+        const endDate = day ? `${dateText(day, month, year)}, ` : '';
+        return `${clockText(a, ap, am, ad)}ರಿಂದ ${endDate}${clockText(b, bp, bm, bd)}ರವರೆಗೆ`;
+      });
     text = text.replace(new RegExp(String.raw`\b(?:upto|until)\s+` + clock, 'gi'),
       (_, time, period, month, day) => `${clockText(time, period.toUpperCase(), month, day)}ರವರೆಗೆ`);
     return text.replace(new RegExp(clock, 'g'),
@@ -101,6 +113,12 @@
   let language = 'en';
   try { if (localStorage.getItem(storage) === 'kn') language = 'kn'; } catch {}
   const originals = new WeakMap();
+  function translateObservance(text) {
+    const sankramana = /^Observe (.+ Sankramana) today\. Refer to the Punya Kala and Maha Punya Kala timings below for spiritual activities\.$/.exec(text);
+    return words.get(text) ?? (sankramana
+      ? `ಇಂದು ${translate(sankramana[1])} ಆಚರಿಸಿ. ಧಾರ್ಮಿಕ ಆಚರಣೆಗಳಿಗಾಗಿ ಕೆಳಗೆ ನೀಡಿರುವ ಪುಣ್ಯಕಾಲ ಮತ್ತು ಮಹಾಪುಣ್ಯಕಾಲದ ಸಮಯಗಳನ್ನು ನೋಡಿ.`
+      : text);
+  }
   function translate(text, field) {
     if (language !== 'kn') return text;
     const skipFast = /^Do not observe Upavaasa today\. Today is Dashami Viddha\. Observe Upavaasa on (\d{1,2})-([A-Z][a-z]{2})-(\d{2,4})( on Dwadashi)?\.$/.exec(text);
@@ -131,7 +149,7 @@
         node.data = dictionary?.[original] ?? (name && dictionary?.[name[1]] ?
           ` (${dictionary[name[1]]})` : translate(original));
       } else if (parent.matches('article:not(.ekadashi-event) p:not(.event-details)')) {
-        node.data = language === 'kn' ? words.get(original) ?? original : original;
+        node.data = language === 'kn' ? translateObservance(original) : original;
       } else {
         node.data = translate(original, parent.dataset.calendarField);
       }
@@ -140,6 +158,9 @@
   window.calendarLanguage = {
     get locale() { return language === 'kn' ? 'kn-IN' : 'en-US'; },
     translate,
+    translateObservance(text) {
+      return language === 'kn' ? translateObservance(text) : text;
+    },
     localize,
     init(refresh) {
       const select = document.getElementById('calendar-language');
